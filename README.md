@@ -9,13 +9,12 @@ It does not set up any web sites.
 
 Requirements
 ------------
-
--
+- Debian 12+
 
 Role Variables
 --------------
 
-- apache_tls_ocsp_stapling - whether to enable OCSP stapling, default is false
+- none
 
 Example Playbook
 ----------------
@@ -23,6 +22,4 @@ Example Playbook
 - hosts: all
   roles:
     - role: cesnet.apache_tls
-      vars:
-        apache_tls_ocsp_stapling: true
 ```
