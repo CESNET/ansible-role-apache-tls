@@ -9,7 +9,7 @@ It does not set up any web sites.
 
 Requirements
 ------------
-- Debian 12+
+- Debian 13+
 
 Role Variables
 --------------
