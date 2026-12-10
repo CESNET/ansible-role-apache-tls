@@ -79,11 +79,13 @@
     marker: "# {mark} ANSIBLE MANAGED BLOCK"
     insertbefore: '</IfModule>'
     block: |
-      # generated 2026-11-23, TLSRef Guideline v6.0, Apache 2.4.71, OpenSSL 3.5.9, modern config, HSTS, gitrev=6bcb595
-      # https://configurator.tlsref.org/#server=apache&version=2.4.71&config=modern&openssl=3.5.9&hsts&guideline=6.0
+      # generated 2026-12-10, TLSRef Guideline v6.0, Apache 2.4.71, OpenSSL 3.5.10, modern config, HSTS, gitrev=6bcb595
+      # https://configurator.tlsref.org/#server=apache&version=2.4.71&config=modern&openssl=3.5.10&hsts&guideline=6.0
+      # removed cipher AES-128, curves X25519:prime256v1, added curves SecP384r1MLKEM1024:secp521r1:X448
+      # test with "docker run --rm -ti drwetter/testssl.sh:3.2 --full -p {{ inventory_hostname }}:443"
       SSLProtocol             -all +TLSv1.3
-      SSLOpenSSLConfCmd       Curves X25519MLKEM768:X25519:prime256v1:secp384r1
-      SSLCipherSuite          TLSv1.3 TLS_AES_128_GCM_SHA256:TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256
+      SSLOpenSSLConfCmd       Curves X25519MLKEM768:SecP384r1MLKEM1024:secp384r1:secp521r1:X448
+      SSLCipherSuite          TLSv1.3 TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256
       SSLHonorCipherOrder     off
       SSLSessionTickets       off
   notify:
